@@ -23,6 +23,8 @@ def main() -> None:
         raise ValueError("entry must be 1-200 characters")
     if not text or text.isspace():
         raise ValueError("entry must not be only whitespace")
+    if "\n" in text or text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
